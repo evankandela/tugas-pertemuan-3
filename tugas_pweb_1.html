@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Registrasi</title>
+  <script>
+    function validateForm() {
+      let nama = document.getElementById("nama").value;
+      let nim = document.getElementById("nim").value;
+      let email = document.getElementById("email").value;
+
+      if (nama === "") {
+        alert("Nama tidak boleh kosong!");
+        return false;
+      }
+      if (nim === "") {
+        alert("NIM tidak boleh kosong!");
+        return false;
+      }
+      if (email === "") {
+        alert("Email tidak boleh kosong!");
+        return false;
+      }
+      if (!email.includes("@")) {
+        alert("Format email tidak valid!");
+        return false;
+      }
+
+      alert("Registrasi berhasil!");
+      return true;
+    }
+
+    function autoSuggest() {
+      let nama = document.getElementById("nama").value.toLowerCase();
+      let rekomendasi = document.getElementById("rekomendasi");
+
+      if (nama.startsWith("a")) {
+        rekomendasi.innerText = "Rekomendasi: Anda mirip dengan 'Andi'.";
+      } else if (nama.startsWith("b")) {
+        rekomendasi.innerText = "Rekomendasi: Anda mirip dengan 'Budi'.";
+      } else {
+        rekomendasi.innerText = "";
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Form Registrasi Mahasiswa</h2>
+  <form onsubmit="return validateForm()">
+    Nama: <input type="text" id="nama" onkeyup="autoSuggest()"><br><br>
+    <div id="rekomendasi" style="color:blue;"></div><br>
+    NIM: <input type="text" id="nim"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    Mata Kuliah: <input type="text" id="matkul"><br><br>
+    Dosen: <input type="text" id="dosen"><br><br>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

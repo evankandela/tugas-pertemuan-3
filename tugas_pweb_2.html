@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pencarian Kode Pos</title>
+  <script>
+    const dataKodePos = [
+      { provinsi: "Jawa Timur", kota: "Surabaya", kecamatan: "Sukolilo", kode: "60111" },
+      { provinsi: "Jawa Tengah", kota: "Semarang", kecamatan: "Tembalang", kode: "50275" },
+      { provinsi: "DKI Jakarta", kota: "Jakarta Selatan", kecamatan: "Kebayoran Baru", kode: "12120" }
+    ];
+
+    function cariKodePos() {
+      let provinsi = document.getElementById("provinsi").value;
+      let kota = document.getElementById("kota").value;
+      let kecamatan = document.getElementById("kecamatan").value;
+      let hasil = document.getElementById("hasil");
+
+      let found = dataKodePos.find(item => 
+        item.provinsi === provinsi && 
+        item.kota === kota && 
+        item.kecamatan === kecamatan
+      );
+
+      if (found) {
+        hasil.innerHTML = `Kode Pos: <b>${found.kode}</b><br>
+                           Lokasi: ${found.kecamatan}, ${found.kota}, ${found.provinsi}`;
+      } else {
+        hasil.innerHTML = "Data tidak ditemukan.";
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Pencarian Kode Pos Indonesia</h2>
+  Provinsi: 
+  <select id="provinsi">
+    <option>Jawa Timur</option>
+    <option>Jawa Tengah</option>
+    <option>DKI Jakarta</option>
+  </select><br><br>
+
+  Kota/Kabupaten: 
+  <select id="kota">
+    <option>Surabaya</option>
+    <option>Semarang</option>
+    <option>Jakarta Selatan</option>
+  </select><br><br>
+
+  Kecamatan: 
+  <select id="kecamatan">
+    <option>Sukolilo</option>
+    <option>Tembalang</option>
+    <option>Kebayoran Baru</option>
+  </select><br><br>
+
+  <button onclick="cariKodePos()">Cari</button>
+  <p id="hasil"></p>
+</body>
+</html>
